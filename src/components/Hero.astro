@@ -1,86 +1,440 @@
 ---
-// Generate random positions for accent dots
-const accentDots = [
-    { top: "15%", left: "5%" },
-    { top: "25%", left: "20%" },
-    { top: "35%", left: "12%" },
-    { top: "45%", left: "25%" },
-    { top: "55%", left: "8%" },
-    { top: "20%", left: "45%" },
-    { top: "40%", left: "50%" },
-    { top: "60%", left: "42%" },
-    { top: "30%", left: "75%" },
-    { top: "50%", left: "80%" },
-    { top: "70%", left: "70%" },
-    { top: "15%", left: "90%" },
-    { top: "45%", left: "88%" },
-    { top: "65%", left: "95%" },
-];
+import { Code } from "astro:components";
+import { vendelTheme } from "../lib/code-theme";
+
+const request = `{
+  "recipients": ["+1234567890"],
+  "body": "Your code is 847293"
+}`;
 ---
 
-<section class="relative min-h-[80vh] dot-pattern overflow-hidden">
-    <!-- Accent dots scattered across the background -->
-    {
-        accentDots.map((dot) => (
-            <div
-                class="absolute w-3 h-3 bg-[#2dd4a8] rounded-full"
-                style={`top: ${dot.top}; left: ${dot.left};`}
-            />
-        ))
-    }
+<section class="hero relative overflow-hidden border-b border-neutral-300">
+    <div class="hero-grid dot-pattern absolute inset-0" aria-hidden="true"></div>
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-16 lg:pt-24">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1
-                class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-neutral-900 leading-[1.1]"
-            >
-                Open source SMS gateway.<br class="hidden lg:block" /> Build with your own devices.
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-10 lg:pt-12">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="hero-title font-serif font-bold text-neutral-900">
+                Open source SMS gateway<span class="text-accent">.</span>
+                <br class="hidden sm:block" />
+                Build with your own devices<span class="text-accent">.</span>
             </h1>
-            <p class="mt-6 text-lg text-neutral-600 max-w-lg mx-auto">
+            <p class="mt-6 text-lg text-neutral-600 max-w-lg mx-auto text-pretty">
                 Self-hosted API to send SMS using Android phones or modems.
                 No third-party APIs, no per-message fees.
             </p>
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                    href="https://app.vendel.cc"
-                    class="btn btn-primary"
-                >
-                    Get Started
-                    <svg
-                        class="btn-icon"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="https://app.vendel.cc" class="btn btn-lg btn-primary">
+                    Get started
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                     </svg>
                 </a>
-                <a href="/docs" class="btn btn-link">
-                    Read the docs
-                    <svg
-                        class="btn-icon"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
-                </a>
+                <a href="/docs" class="btn btn-lg btn-secondary">Read the docs</a>
             </div>
-            <div class="mt-4 flex justify-center">
-                <a href="https://www.producthunt.com/products/vendel?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-vendel" target="_blank" rel="noopener noreferrer">
-                    <img alt="Vendel - An open source SMS gateway for your own devices | Product Hunt" width="200" height="43" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1119265&theme=dark&t=1775687211131" />
-                </a>
+        </div>
+
+        <!-- One message, from the request to the recipient. The markup is the finished state: the script only replays it. -->
+        <div class="route" data-step="3" id="hero-route">
+            <div class="route-request code-block code-block--no-margin text-left">
+                <div class="code-filename flex items-center justify-between gap-4">
+                    <span>POST /api/sms/send</span>
+                    <button type="button" class="route-run" id="hero-run" aria-label="Run again: watch the message being sent" hidden>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                        Run
+                    </button>
+                </div>
+                <Code code={request} lang="json" theme={vendelTheme} wrap />
+                <div class="route-response"><span class="text-accent">200</span> "status": "accepted"</div>
             </div>
 
+            <div class="route-wire" data-wire="1" aria-hidden="true"><span></span></div>
+
+            <div class="route-device">
+                <div class="accent-circle route-circle" aria-hidden="true"></div>
+                <div class="route-phone">
+                    <div class="route-screen">
+                        <span class="route-camera" aria-hidden="true"></span>
+                        <p class="font-serif font-bold uppercase tracking-tight text-white">
+                            <span class="text-accent">:</span>Vendel<span class="text-accent">:</span>
+                        </p>
+                        <p class="route-phone-title">Your Android phone</p>
+                        <p class="route-phone-note">Sends from its own SIM card</p>
+                        <ol class="route-status" aria-label="Message status">
+                            <li>assigned</li>
+                            <li>sending</li>
+                            <li>delivered</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-wire" data-wire="2" aria-hidden="true"><span></span></div>
+
+            <div class="route-inbox card card-default text-left">
+                <p class="route-to">To +1234567890</p>
+                <p class="route-bubble">Your code is <strong>847293</strong></p>
+                <span class="pill pill-accent">
+                    <svg class="pill-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    Delivered
+                </span>
+            </div>
         </div>
+        <!-- Runs before the first paint, so the finished state doesn't flash. -->
+        <script is:inline>
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.getElementById("hero-route").dataset.step = "0";
+            }
+        </script>
     </div>
 </section>
+
+<style>
+    /* The grid stays clear of the header and the text. */
+    .hero-grid {
+        mask-image: radial-gradient(ellipse 60rem 32rem at 50% 8rem, transparent 55%, black);
+    }
+
+    .hero-title {
+        font-size: clamp(2.375rem, 5.4vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+    }
+
+    .route {
+        --travel: 700ms;
+        display: grid;
+        justify-items: center;
+        margin-top: 3.5rem;
+        padding-bottom: 4rem;
+    }
+
+    .route-request,
+    .route-inbox {
+        width: 100%;
+        max-width: 24rem;
+    }
+
+    .route-request :global(pre) {
+        font-size: 0.8125rem;
+    }
+
+    .route-run {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin: -0.25rem -0.5rem -0.25rem 0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        color: var(--color-accent);
+        cursor: pointer;
+        transition: background-color 150ms ease;
+    }
+
+    .route-run[hidden] {
+        display: none;
+    }
+
+    .route-run:hover {
+        background: var(--color-neutral-700);
+    }
+
+    .route-run:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    .route-run svg {
+        width: 0.875rem;
+        height: 0.875rem;
+    }
+
+    .route-response {
+        padding: 0.625rem 1rem;
+        border-top: 1px solid var(--color-neutral-700);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-neutral-300);
+        transition: color 250ms ease;
+    }
+
+    /* Wires: a dotted line the size of the background grid, and the message as a dot that crosses it. */
+    .route-wire {
+        position: relative;
+        z-index: 1;
+        width: 2px;
+        height: 3rem;
+        background-image: radial-gradient(circle, var(--color-neutral-900) 1px, transparent 1.25px);
+        background-size: 2px 8px;
+    }
+
+    .route-wire span {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 0.75rem;
+        height: 0.75rem;
+        margin: -0.375rem;
+        border-radius: 50%;
+        background: var(--color-neutral-900);
+        opacity: 0;
+    }
+
+    .route-device {
+        position: relative;
+    }
+
+    .route-circle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 21rem;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    .route-phone {
+        position: relative;
+        width: 15rem;
+        padding: 0.5rem;
+        border-radius: 2.25rem;
+        background: var(--color-neutral-950);
+        text-align: left;
+    }
+
+    .route-screen {
+        height: 18rem;
+        padding: 0.875rem 1.25rem 1.25rem;
+        border-radius: 1.75rem;
+        background: var(--color-neutral-800);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .route-camera {
+        width: 0.625rem;
+        height: 0.625rem;
+        margin: 0 auto 1.25rem;
+        border-radius: 50%;
+        background: var(--color-neutral-950);
+    }
+
+    .route-phone-title {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-neutral-100);
+    }
+
+    .route-phone-note {
+        margin-top: 0.125rem;
+        font-size: 0.75rem;
+        color: var(--color-neutral-400);
+    }
+
+    .route-status {
+        margin-top: auto;
+        display: grid;
+        gap: 0.625rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-neutral-400);
+    }
+
+    .route-status li {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        transition: color 250ms ease;
+    }
+
+    .route-status li::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--color-neutral-600);
+        transition: background-color 250ms ease;
+    }
+
+    .route[data-step="1"] li:nth-child(-n + 1),
+    .route[data-step="2"] li:nth-child(-n + 2),
+    .route[data-step="3"] li {
+        color: var(--color-neutral-100);
+    }
+
+    .route[data-step="1"] li:nth-child(-n + 1)::before,
+    .route[data-step="2"] li:nth-child(-n + 2)::before,
+    .route[data-step="3"] li::before {
+        background: var(--color-accent);
+    }
+
+    .route-inbox {
+        padding: 1rem;
+        transition:
+            opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .route-to {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-neutral-600);
+    }
+
+    .route-bubble {
+        margin: 0.625rem 0 0.75rem;
+        padding: 0.75rem 0.875rem;
+        border-radius: 0.25rem 1rem 1rem 1rem;
+        background: var(--color-neutral-100);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        color: var(--color-neutral-900);
+    }
+
+    /* Before the message arrives */
+    .route[data-step="0"] .route-response {
+        color: transparent;
+    }
+    .route[data-step="0"] .route-response .text-accent {
+        opacity: 0;
+    }
+    .route:not([data-step="3"]) .route-inbox {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+
+    .route[data-moving="1"] [data-wire="1"] span,
+    .route[data-moving="2"] [data-wire="2"] span {
+        animation: route-travel var(--travel) cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    @keyframes route-travel {
+        0% {
+            top: 0;
+            opacity: 0;
+        }
+        15%,
+        85% {
+            opacity: 1;
+        }
+        100% {
+            top: 100%;
+            opacity: 0;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .route {
+            grid-template-columns: minmax(0, 1fr) 5.5rem auto 5.5rem minmax(0, 1fr);
+            align-items: center;
+            max-width: 72rem;
+            margin-inline: auto;
+            padding-bottom: 0;
+            /* The phone rises from the section's lower edge. */
+            margin-bottom: -4rem;
+        }
+
+        .route-request {
+            justify-self: end;
+        }
+
+        .route-inbox {
+            justify-self: start;
+            max-width: 18rem;
+        }
+
+        .route-circle {
+            width: 27rem;
+        }
+
+        .route-phone {
+            width: 16.5rem;
+        }
+
+        .route-screen {
+            height: 24rem;
+            padding-bottom: 6.5rem;
+        }
+
+        .route-request,
+        .route-inbox,
+        .route-wire {
+            margin-bottom: 4rem;
+        }
+
+        .route-wire {
+            width: 100%;
+            height: 2px;
+            background-size: 8px 2px;
+        }
+
+        .route-wire span {
+            top: 50%;
+            left: 0;
+        }
+
+        @keyframes route-travel-x {
+            0% {
+                left: 0;
+                opacity: 0;
+            }
+            15%,
+            85% {
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        .route[data-moving="1"] [data-wire="1"] span,
+        .route[data-moving="2"] [data-wire="2"] span {
+            animation-name: route-travel-x;
+        }
+    }
+</style>
+
+<script>
+    const route = document.getElementById("hero-route");
+    const run = document.getElementById("hero-run");
+
+    if (route && run && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let timers: number[] = [];
+
+        const at = (ms: number, step: string, moving = "") =>
+            timers.push(
+                window.setTimeout(() => {
+                    route.dataset.step = step;
+                    route.dataset.moving = moving;
+                }, ms),
+            );
+
+        const play = () => {
+            timers.forEach(clearTimeout);
+            timers = [];
+            route.dataset.step = "0";
+            route.dataset.moving = "";
+            at(500, "0", "1");
+            at(1150, "1");
+            at(1700, "2", "2");
+            at(2400, "3");
+        };
+
+        run.hidden = false;
+        run.addEventListener("click", play);
+
+        // Once, when it comes into view. After that, only when asked.
+        const seen = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    seen.disconnect();
+                    play();
+                }
+            },
+            { threshold: 0.35 },
+        );
+        seen.observe(route);
+    }
+</script>

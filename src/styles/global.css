@@ -255,10 +255,57 @@ body {
   color: var(--color-accent);
 }
 
+/* Large button - a page's main call to action */
+.btn-lg {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+}
+
 /* Button icon */
 .btn-icon {
   width: 1rem;
   height: 1rem;
+}
+
+/* ==========================================================================
+   Pill Component Styles
+   ========================================================================== */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pill-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* neutral-700 text: 7.5:1 on the accent tint */
+.pill-accent {
+  background: rgba(45, 212, 168, 0.15);
+  color: var(--color-neutral-700);
+}
+
+.pill-accent .pill-icon {
+  color: var(--color-accent);
+}
+
+.pill-neutral {
+  background: var(--color-neutral-200);
+  color: var(--color-neutral-600);
+}
+
+.pill-destructive {
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
 }
 
 /* ==========================================================================

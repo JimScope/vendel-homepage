@@ -17,7 +17,7 @@ npm run preview              # Preview production build
 
 ## Architecture
 
-- **Framework**: Astro 5 (static site generation, zero JS by default)
+- **Framework**: Astro 7 (static site generation, zero JS by default)
 - **Styling**: Tailwind CSS v4 (CSS-first config via `@theme` in `global.css`)
 - **Typography plugin**: `@tailwindcss/typography` for prose styling in docs
 - **Code highlighting**: Shiki with custom `vendel-dark` theme (`src/lib/code-theme.ts`)
@@ -75,5 +75,5 @@ npm run preview              # Preview production build
 
 - Components are `.astro` files with vanilla JS for interactivity (no framework)
 - Docs are written as Astro markup, not Markdown content collections
-- Use existing CSS classes from `global.css` (`.btn`, `.card`, `.alert`, `.code-block`, etc.) rather than inline Tailwind for component patterns
+- Use existing CSS classes from `global.css` (`.btn`, `.pill`, `.card`, `.alert`, `.code-block`, etc.) rather than inline Tailwind for component patterns
 - "Dashboard" CTAs link to `https://app.vendel.cc`

@@ -356,6 +356,16 @@ import CodeBlock from '../components/CodeBlock.astro'
             </div>
             <p class="text-xs text-neutral-400 font-mono">.btn .btn-link</p>
           </div>
+
+          <!-- Large -->
+          <div>
+            <h3 class="ds-label mb-4">Large &mdash; The page's main call to action</h3>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <a href="#" class="btn btn-lg btn-primary">Get started</a>
+              <a href="#" class="btn btn-lg btn-secondary">Read the docs</a>
+            </div>
+            <p class="text-xs text-neutral-400 font-mono">.btn .btn-lg</p>
+          </div>
         </div>
       </div>
     </section>
@@ -736,7 +746,6 @@ console.log(data.id); // "msg_abc123"`}
       </div>
     </div>
   </footer>
-</main>
 
 <style>
   /* ── Design System page-specific styles ─────────────── */
@@ -795,42 +804,5 @@ console.log(data.id); // "msg_abc123"`}
   }
 
   /* ── Pills ────────────────────────────────────────── */
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    border-radius: 9999px;
-    padding: 0.125rem 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-
-  .pill-icon {
-    width: 0.75rem;
-    height: 0.75rem;
-    flex-shrink: 0;
-  }
-
-  /* Accent: mint bg + dark text (light), mint bg + mint text (dark) */
-  .pill-accent {
-    background: rgba(45, 212, 168, 0.15);
-    color: #383e3c; /* neutral-700 — 7.5:1 on accent bg */
-  }
-  .pill-accent .pill-icon {
-    color: #2dd4a8;
-  }
-
-  /* Neutral: muted bg + muted-foreground text */
-  .pill-neutral {
-    background: #e0e8e4; /* neutral-200 */
-    color: #545c58;      /* neutral-600 */
-  }
-
-  /* Destructive: red tint bg + red text */
-  .pill-destructive {
-    background: rgba(220, 38, 38, 0.1);
-    color: #b91c1c; /* red-700 — high contrast on light red bg */
-  }
 </style>
 </Layout>
