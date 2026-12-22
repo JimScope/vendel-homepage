@@ -5,6 +5,8 @@ import astroLlmsTxt from '@4hse/astro-llms-txt';
 
 // https://astro.build/config
 export default defineConfig({
+  // Astro 7 joins inline words split over lines; keep the space HTML gives them.
+  compressHTML: true,
   site: 'https://vendel.cc',
   vite: {
     plugins: [tailwindcss()]
